@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prime Cart — Pakistani Street Fashion</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-logo">PRIME <span>CART</span></div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+<div class="nav-panel" id="navPanel">
+  <div class="panel-head">
+    <span style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;">PRIME <span style="color:var(--red);">CART</span></span>
+    <button class="close-btn" onclick="closeAll()"><i class="fas fa-times"></i></button>
+  </div>
+  <nav class="panel-links">
+    <a href="#hero" onclick="closeAll()"><i class="fas fa-home"></i>Home</a>
+    <a href="#categories" onclick="closeAll()"><i class="fas fa-th-large"></i>Categories</a>
+    <a href="#products" onclick="closeAll()"><i class="fas fa-tshirt"></i>New Arrivals</a>
+    <a href="#sale-banner" onclick="closeAll()"><i class="fas fa-fire"></i>Sale – Up to 50% Off</a>
+    <a href="#testimonials" onclick="closeAll()"><i class="fas fa-star"></i>Reviews</a>
+    <a href="#newsletter" onclick="closeAll()"><i class="fas fa-envelope"></i>Subscribe</a>
+  </nav>
+  <div class="panel-promo">
+    <p>Free delivery on orders over</p>
+    <p>Rs. 2,000 🚚</p>
+  </div>
+  <div class="panel-social">
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-facebook-f"></i></a>
+    <a href="#"><i class="fab fa-tiktok"></i></a>
+    <a href="#"><i class="fab fa-youtube"></i></a>
+  </div>
+</div>
+
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <h3>Your Cart <span id="cartCount" style="color:var(--red);">(0)</span></h3>
+    <button class="close-btn" onclick="closeCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div class="cart-empty">
+      <i class="fas fa-shopping-bag"></i>
+      <p>Your cart is empty.<br>Add something stylish!</p>
+    </div>
+  </div>
+  <div class="cart-foot">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">Rs. 0</span>
+    </div>
+    <button class="btn-red" style="width:100%;justify-content:center;" onclick="alert('Checkout page – coming soon!')">
+      Proceed to Checkout <i class="fas fa-arrow-right"></i>
+    </button>
+  </div>
+</div>
+
+<div class="modal-backdrop-custom" id="authModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="authTitle">Sign In</h3>
+      <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-tabs">
+        <button class="mtab on" id="loginTab" onclick="switchTab('login')">Login</button>
+        <button class="mtab" id="signupTab" onclick="switchTab('signup')">Sign Up</button>
+      </div>
+      <div id="loginForm">
+        <div class="form-group"><label>Email</label><input type="email" placeholder="you@example.com"></div>
+        <div class="form-group"><label>Password</label><input type="password" placeholder="••••••••"></div>
+        <button class="btn-red" style="width:100%;justify-content:center;margin-bottom:0.8rem;" onclick="fakeLogin()">Login <i class="fas fa-arrow-right"></i></button>
+        <p style="text-align:center;font-size:0.78rem;color:var(--gray);">Forgot password? <a href="#" style="color:var(--red);">Reset</a></p>
+      </div>
+      <div id="signupForm" style="display:none;">
+        <div class="form-group"><label>Full Name</label><input type="text" placeholder="Ahmed Khan"></div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="you@example.com"></div>
+        <div class="form-group"><label>Password</label><input type="password" placeholder="••••••••"></div>
+        <button class="btn-red" style="width:100%;justify-content:center;" onclick="fakeLogin()">Create Account <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav id="mainNav">
+  <div class="container-fluid px-3 px-md-4">
+    <div class="d-flex justify-content-between align-items-center">
+      <button class="hbg" id="hbgBtn" onclick="openNav()"><span></span><span></span><span></span></button>
+      <a href="#hero" class="brand">PRIME <span>CART</span></a>
+      <div class="nav-icons">
+        <button class="ni" onclick="toggleSearch()" title="Search"><i class="fas fa-search"></i></button>
+        <button class="ni" onclick="openModal()" title="Login"><i class="fas fa-user"></i></button>
+        <button class="ni" onclick="openCart()" title="Cart">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="badge-dot" id="navCartBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="search-bar-wrap hidden" id="searchWrap" style="margin-top:70px;">
+  <div class="container">
+    <div class="search-inner">
+      <i class="fas fa-search"></i>
+      <input type="text" id="searchInput" placeholder="Search for shoes, shirts, watches..." oninput="filterProducts()">
+      <button class="clear-btn" onclick="clearSearch()"><i class="fas fa-times"></i></button>
+    </div>
+  </div>
+</div>
+
+<div class="countdown-wrap" style="margin-top:70px;" id="countdownWrap">
+  <div class="countdown-label">🔥 Summer Sale Ends In</div>
+  <div class="countdown-timer">
+    <div class="cblock"><span class="cnum" id="cd-h">00</span><span class="clbl">Hours</span></div>
+    <span class="csep">:</span>
+    <div class="cblock"><span class="cnum" id="cd-m">00</span><span class="clbl">Mins</span></div>
+    <span class="csep">:</span>
+    <div class="cblock"><span class="cnum" id="cd-s">00</span><span class="clbl">Secs</span></div>
+  </div>
+</div>
+
+<section id="hero" style="margin-top:0;height:calc(100vh - 110px);min-height:500px;">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="container">
+    <div class="hero-content col-lg-7">
+      <div class="hero-eyebrow" id="hEye"><i class="fas fa-fire" style="font-size:0.65rem;"></i> Flat 40% Off – Summer Collection</div>
+      <h1 class="hero-h1" id="hH1">STYLISH<br>CLOTHES AT<br><span>LOW PRICES</span></h1>
+      <p class="hero-sub" id="hSub">Pakistan ka No.1 fashion store. Original brands, fast delivery, easy returns. Shop men's & women's collection now.</p>
+      <div class="hero-ctas" id="hCtas">
+        <a href="#products" class="btn-red" onclick="setFilter('Men')"><i class="fas fa-male"></i> Shop Men</a>
+        <a href="#products" class="btn-outline" onclick="setFilter('Women')"><i class="fas fa-female"></i> Shop Women</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-badge"><div class="hero-badge-inner"><span>40%</span><span>OFF</span></div></div>
+  <div class="hero-dots">
+    <div class="hdot on" onclick="heroGo(0)"></div>
+    <div class="hdot" onclick="heroGo(1)"></div>
+    <div class="hdot" onclick="heroGo(2)"></div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>Free Delivery Over Rs.2000</span><span>Cash on Delivery Available</span><span>30-Day Easy Returns</span><span>100% Original Products</span><span>New Stock Every Week</span><span>Trusted by 50,000+ Customers</span>
+    <span>Free Delivery Over Rs.2000</span><span>Cash on Delivery Available</span><span>30-Day Easy Returns</span><span>100% Original Products</span><span>New Stock Every Week</span><span>Trusted by 50,000+ Customers</span>
+  </div>
+</div>
+
+<section id="categories" style="padding:4rem 0;">
+  <div class="container">
+    <div class="row mb-4">
+      <div class="col reveal">
+        <span class="sec-tag">Browse By</span>
+        <h2 class="sec-title">Shop <span>Categories</span></h2>
+        <div class="sec-line"></div>
+      </div>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-lg-3 reveal d1">
+        <a href="#products" class="cat-card" onclick="setFilter('Men')" style="height:320px;">
+          <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=600&q=80" alt="Men" style="height:100%;">
+          <div class="cat-card-overlay"><div class="cat-name">Men</div><div class="cat-count">120 Items</div></div>
+          <div class="cat-arrow"><i class="fas fa-arrow-right"></i></div>
+        </a>
+      </div>
+      <div class="col-6 col-lg-3 reveal d2">
+        <a href="#products" class="cat-card" onclick="setFilter('Women')" style="height:320px;">
+          <img src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=600&q=80" alt="Women" style="height:100%;">
+          <div class="cat-card-overlay"><div class="cat-name">Women</div><div class="cat-count">185 Items</div></div>
+          <div class="cat-arrow"><i class="fas fa-arrow-right"></i></div>
+        </a>
+      </div>
+      <div class="col-6 col-lg-3 reveal d3">
+        <a href="#products" class="cat-card" onclick="setFilter('Footwear')" style="height:320px;">
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80" alt="Shoes" style="height:100%;">
+          <div class="cat-card-overlay"><div class="cat-name">Footwear</div><div class="cat-count">64 Items</div></div>
+          <div class="cat-arrow"><i class="fas fa-arrow-right"></i></div>
+        </a>
+      </div>
+      <div class="col-6 col-lg-3 reveal d4">
+        <a href="#products" class="cat-card" onclick="setFilter('Accessories')" style="height:320px;">
+          <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=600&q=80" alt="Watches" style="height:100%;">
+          <div class="cat-card-overlay"><div class="cat-name">Accessories</div><div class="cat-count">96 Items</div></div>
+          <div class="cat-arrow"><i class="fas fa-arrow-right"></i></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="products" style="padding:4rem 0;">
+  <div class="container">
+    <div class="row mb-4 align-items-end">
+      <div class="col-lg-7 reveal">
+        <span class="sec-tag">Fresh Stock</span>
+        <h2 class="sec-title">New <span>Arrivals</span></h2>
+        <div class="sec-line" style="margin-bottom:0;"></div>
+      </div>
+      <div class="col-lg-5 text-lg-end reveal d1">
+        <a href="#" class="btn-outline" style="font-size:0.75rem;">View All <i class="fas fa-arrow-right ms-1"></i></a>
+      </div>
+    </div>
+    <div class="filter-row reveal">
+      <button class="ftab on" onclick="setFilter('All')">All</button>
+      <button class="ftab" onclick="setFilter('Men')">Men</button>
+      <button class="ftab" onclick="setFilter('Women')">Women</button>
+      <button class="ftab" onclick="setFilter('Footwear')">Footwear</button>
+      <button class="ftab" onclick="setFilter('Accessories')">Accessories</button>
+      <select class="sort-select" onchange="sortProducts(this.value)">
+        <option value="default">Sort: Default</option>
+        <option value="low">Price: Low → High</option>
+        <option value="high">Price: High → Low</option>
+        <option value="popular">Most Popular</option>
+      </select>
+    </div>
+    <div class="row g-3" id="productsGrid"></div>
+    <div id="noResults" style="display:none;text-align:center;padding:3rem;color:var(--gray);">
+      <i class="fas fa-search" style="font-size:2.5rem;margin-bottom:1rem;display:block;color:var(--gray2);"></i>
+      No products found. Try a different search.
+    </div>
+  </div>
+</section>
+
+<div class="stat-sec">
+  <div class="container">
+    <div class="row g-4 text-center">
+      <div class="col-6 col-lg-3 reveal"><span class="stat-num">50K+</span><div class="stat-lbl">Happy Customers</div></div>
+      <div class="col-6 col-lg-3 reveal d1"><span class="stat-num">4.8★</span><div class="stat-lbl">Average Rating</div></div>
+      <div class="col-6 col-lg-3 reveal d2"><span class="stat-num">1200+</span><div class="stat-lbl">Products</div></div>
+      <div class="col-6 col-lg-3 reveal d3"><span class="stat-num">24hr</span><div class="stat-lbl">Fast Delivery</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="trust-bar">
+  <div class="container">
+    <div class="row g-3">
+      <div class="col-6 col-lg-3 reveal d1"><div class="trust-item"><div class="trust-icon"><i class="fas fa-truck"></i></div><div class="trust-title">Free Delivery</div><div class="trust-sub">Orders above Rs. 2,000</div></div></div>
+      <div class="col-6 col-lg-3 reveal d2"><div class="trust-item"><div class="trust-icon"><i class="fas fa-undo-alt"></i></div><div class="trust-title">Easy Returns</div><div class="trust-sub">30-day hassle-free returns</div></div></div>
+      <div class="col-6 col-lg-3 reveal d3"><div class="trust-item"><div class="trust-icon"><i class="fas fa-shield-alt"></i></div><div class="trust-title">100% Original</div><div class="trust-sub">Authenticated products only</div></div></div>
+      <div class="col-6 col-lg-3 reveal d4"><div class="trust-item"><div class="trust-icon"><i class="fas fa-headset"></i></div><div class="trust-title">24/7 Support</div><div class="trust-sub">WhatsApp & call support</div></div></div>
+    </div>
+  </div>
+</div>
+
+<section id="sale-banner">
+  <div class="sale-big">SALE</div>
+  <div class="container">
+    <div class="row align-items-center gy-4">
+      <div class="col-lg-6 reveal-l">
+        <span class="sec-tag">Limited Time Offer</span>
+        <h2 class="sec-title" style="font-size:clamp(2.5rem,6vw,5rem);">Summer Sale<br><span>Is Live Now</span></h2>
+        <p style="color:rgba(255,255,255,0.6);font-size:0.95rem;max-width:380px;line-height:1.8;margin-bottom:1.8rem;">Up to 50% off on men's, women's and footwear collections. Hurry — limited stock available!</p>
+        <a href="#products" class="btn-red">Shop Sale <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="col-lg-5 offset-lg-1 reveal-r">
+        <div style="background:rgba(232,25,44,0.1);border:1px solid rgba(232,25,44,0.3);padding:2rem;text-align:center;">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:5rem;color:var(--red);line-height:1;">UP TO<br>50% OFF</div>
+          <div style="font-size:0.8rem;color:var(--gray);letter-spacing:0.2em;text-transform:uppercase;">On Selected Items</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="sec-tag">Customer Reviews</span>
+      <h2 class="sec-title">What People <span>Are Saying</span></h2>
+      <div class="sec-line mx-auto"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 reveal d1">
+        <div class="tcard">
+          <div class="tquote">"</div>
+          <div class="tstars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p class="ttext">Yaar mujhe yaqeen nahi tha online se itna acha maal milega. Shirt ki quality ekdum zabardast thi, aur delivery bhi 1 din mein ho gayi!</p>
+          <div class="tauthor">
+            <img src="https://randomuser.me/api/portraits/men/45.jpg" class="tavatar" alt="Ahmed">
+            <div>
+              <div class="tname">Ahmed Raza</div>
+              <div class="trole">Lahore, Punjab</div>
+              <div class="tverified"><i class="fas fa-check-circle"></i> Verified Purchase</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal d2">
+        <div class="tcard">
+          <div class="tquote">"</div>
+          <div class="tstars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p class="ttext">Prime Cart se sneakers liye the — ekdum original nikle aur price bhi market se 30% kam thi. Ab yahan se hi shopping karti hoon!</p>
+          <div class="tauthor">
+            <img src="https://randomuser.me/api/portraits/women/32.jpg" class="tavatar" alt="Sana">
+            <div>
+              <div class="tname">Sana Malik</div>
+              <div class="trole">Karachi, Sindh</div>
+              <div class="tverified"><i class="fas fa-check-circle"></i> Verified Purchase</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal d3">
+        <div class="tcard">
+          <div class="tquote">"</div>
+          <div class="tstars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></div>
+          <p class="ttext">Watch ki packaging itni premium thi ke gift karna bilkul easy ho gaya. Return policy bhi behtareen hai. Highly recommended!</p>
+          <div class="tauthor">
+            <img src="https://randomuser.me/api/portraits/men/67.jpg" class="tavatar" alt="Usman">
+            <div>
+              <div class="tname">Usman Tariq</div>
+              <div class="trole">Islamabad</div>
+              <div class="tverified"><i class="fas fa-check-circle"></i> Verified Purchase</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="newsletter">
+  <div class="container">
+    <div class="row align-items-center gy-4">
+      <div class="col-lg-6">
+        <div class="nl-title">Get 15% Off Your First Order</div>
+        <p class="nl-sub">Subscribe karo aur exclusive deals, new arrivals aur sale alerts pao.</p>
+      </div>
+      <div class="col-lg-6">
+        <div class="nl-form">
+          <input type="email" class="nl-input" placeholder="Apna email likho...">
+          <button class="nl-btn">Subscribe</button>
+        </div>
+        <p style="font-size:0.72rem;color:rgba(255,255,255,0.6);margin-top:0.6rem;"><i class="fas fa-lock me-1"></i>No spam. Unsubscribe anytime.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="row gy-5">
+      <div class="col-lg-4">
+        <span class="foot-brand">PRIME <span>CART</span></span>
+        <p class="foot-desc">Pakistan ka apna fashion store. Stylish clothes, original brands, affordable prices aur fast delivery.</p>
+        <div class="foot-social">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-tiktok"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="foot-h">Shop</div>
+        <ul class="foot-links">
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Men's Fashion</a></li>
+          <li><a href="#">Women's Fashion</a></li>
+          <li><a href="#">Footwear</a></li>
+          <li><a href="#">Accessories</a></li>
+          <li><a href="#">Sale Items</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="foot-h">Help</div>
+        <ul class="foot-links">
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Returns Policy</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">WhatsApp</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <div class="foot-h">Contact</div>
+        <ul class="foot-links">
+          <li><a href="#"><i class="fas fa-map-marker-alt me-2" style="color:var(--red);"></i>Liberty Market, Lahore</a></li>
+          <li><a href="tel:+923001234567"><i class="fas fa-phone me-2" style="color:var(--red);"></i>0300-1234567</a></li>
+          <li><a href="mailto:hello@primecart.pk"><i class="fas fa-envelope me-2" style="color:var(--red);"></i>hello@primecart.pk</a></li>
+          <li><span style="color:var(--gray);font-size:0.85rem;"><i class="fas fa-clock me-2" style="color:var(--red);"></i>Mon–Sat 10AM–10PM</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2025 Prime Cart. All rights reserved.</p>
+      <div class="pay-icons">
+        <span class="pay-ic">JazzCash</span>
+        <span class="pay-ic">EasyPaisa</span>
+        <span class="pay-ic">COD</span>
+        <span class="pay-ic">VISA</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+
+<div class="popup" id="popup">
+  <img src="" id="popupImg" alt="">
+  <div class="popup-text">
+    <p id="popupCity">Someone from Lahore</p>
+    <p id="popupMsg">just bought this!</p>
+  </div>
+  <button class="popup-close" onclick="document.getElementById('popup').classList.remove('show')"><i class="fas fa-times"></i></button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const products = [
+  {id:1,name:'Premium Cotton T-Shirt',cat:'Men',price:1299,oldPrice:1899,img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80',badge:'sale',rating:4.8,reviews:234,stock:'Only 5 left',dis:32},
+  {id:2,name:'Slim Fit Chinos',cat:'Men',price:2499,oldPrice:null,img:'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600&q=80',badge:'new',rating:4.6,reviews:89,stock:'In Stock',dis:0},
+  {id:3,name:'Floral Lawn Suit',cat:'Women',price:3200,oldPrice:4500,img:'https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=600&q=80',badge:'hot',rating:4.9,reviews:412,stock:'Only 3 left',dis:29},
+  {id:4,name:'Embroidered Kameez',cat:'Women',price:2800,oldPrice:null,img:'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&q=80',badge:'new',rating:4.7,reviews:156,stock:'In Stock',dis:0},
+  {id:5,name:'Nike Air Max 270',cat:'Footwear',price:12999,oldPrice:16999,img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80',badge:'sale',rating:4.9,reviews:678,stock:'Only 2 left',dis:24},
+  {id:6,name:'Puma Suede Classic',cat:'Footwear',price:8500,oldPrice:null,img:'https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=600&q=80',badge:'limited',rating:4.5,reviews:201,stock:'Limited Stock',dis:0},
+  {id:7,name:'Analog Leather Watch',cat:'Accessories',price:4500,oldPrice:6000,img:'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=600&q=80',badge:'sale',rating:4.8,reviews:345,stock:'In Stock',dis:25},
+  {id:8,name:'Leather Crossbody Bag',cat:'Accessories',price:3200,oldPrice:null,img:'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80',badge:'new',rating:4.6,reviews:98,stock:'In Stock',dis:0},
+];
+
+let cart = [];
+let activeFilter = 'All';
+let activeSort = 'default';
+let searchQuery = '';
+
+function renderProducts() {
+  let filtered = products.filter(p => {
+    const matchCat = activeFilter === 'All' || p.cat === activeFilter;
+    const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) || p.cat.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchCat && matchSearch;
+  });
+
+  if (activeSort === 'low') filtered.sort((a,b) => a.price - b.price);
+  else if (activeSort === 'high') filtered.sort((a,b) => b.price - a.price);
+  else if (activeSort === 'popular') filtered.sort((a,b) => b.reviews - a.reviews);
+
+  const grid = document.getElementById('productsGrid');
+  const none = document.getElementById('noResults');
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '';
+    none.style.display = 'block';
+    return;
+  }
+  none.style.display = 'none';
+
+  grid.innerHTML = filtered.map(p => `
+    <div class="col-6 col-lg-3">
+      <div class="pcard">
+        <div class="pimg-wrap">
+          <img src="${p.img}" alt="${p.name}" loading="lazy">
+          <span class="pbadge ${p.badge}">${p.badge === 'sale' ? '-'+p.dis+'%' : p.badge === 'new' ? 'New' : p.badge === 'hot' ? '🔥 Hot' : 'Limited'}</span>
+          <button class="pwish" onclick="toggleWish(this)" title="Wishlist"><i class="far fa-heart"></i></button>
+          <div class="pactions">
+            <button class="padd" onclick="addToCart(${p.id})"><i class="fas fa-shopping-bag me-1"></i>Add to Cart</button>
+          </div>
+        </div>
+        <div class="pinfo">
+          <div class="pcat">${p.cat}</div>
+          <div class="pname">${p.name}</div>
+          <div class="prating">
+            ${stars(p.rating)}
+            <span>${p.rating} (${p.reviews})</span>
+          </div>
+          <div class="pprice">
+            <span class="pcur">Rs. ${p.price.toLocaleString()}</span>
+            ${p.oldPrice ? `<span class="pold">Rs. ${p.oldPrice.toLocaleString()}</span>` : ''}
+            ${p.dis ? `<span class="pdis">-${p.dis}%</span>` : ''}
+          </div>
+          <div class="pstock" style="color:${p.stock.includes('Only') ? '#ff6b00' : '#4caf50'};">
+            <i class="fas fa-circle" style="font-size:0.45rem;vertical-align:middle;"></i> ${p.stock}
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function stars(r) {
+  let s = '';
+  for (let i = 1; i <= 5; i++) {
+    if (i <= Math.floor(r)) s += '<i class="fas fa-star"></i>';
+    else if (i - r < 1) s += '<i class="fas fa-star-half-alt"></i>';
+    else s += '<i class="far fa-star"></i>';
+  }
+  return s;
+}
+
+function setFilter(cat) {
+  activeFilter = cat;
+  document.querySelectorAll('.ftab').forEach(t => t.classList.remove('on'));
+  document.querySelectorAll('.ftab').forEach(t => {
+    if (t.textContent.trim() === cat || (cat === 'All' && t.textContent.trim() === 'All')) t.classList.add('on');
+  });
+  renderProducts();
+  if (cat !== 'All') {
+    setTimeout(() => document.getElementById('products').scrollIntoView({behavior:'smooth'}), 100);
+  }
+}
+
+function sortProducts(val) { activeSort = val; renderProducts(); }
+
+function filterProducts() {
+  searchQuery = document.getElementById('searchInput').value;
+  renderProducts();
+}
+
+function clearSearch() {
+  document.getElementById('searchInput').value = '';
+  searchQuery = '';
+  renderProducts();
+}
+
+function addToCart(id) {
+  const p = products.find(x => x.id === id);
+  const existing = cart.find(x => x.id === id);
+  if (existing) existing.qty++;
+  else cart.push({...p, qty: 1});
+  updateCart();
+  openCart();
+}
+
+function updateCart() {
+  const count = cart.reduce((s,i) => s + i.qty, 0);
+  const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
+  document.getElementById('navCartBadge').textContent = count;
+  document.getElementById('cartCount').textContent = '(' + count + ')';
+  document.getElementById('cartTotal').textContent = 'Rs. ' + total.toLocaleString();
+
+  const body = document.getElementById('cartBody');
+  if (cart.length === 0) {
+    body.innerHTML = '<div class="cart-empty"><i class="fas fa-shopping-bag"></i><p>Your cart is empty.<br>Add something stylish!</p></div>';
+    return;
+  }
+  body.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <img src="${item.img}" alt="${item.name}">
+      <div class="ci-info">
+        <div class="ci-name">${item.name}</div>
+        <div class="ci-price">Rs. ${(item.price * item.qty).toLocaleString()}</div>
+        <div class="ci-qty">
+          <button onclick="changeQty(${item.id},-1)">−</button>
+          <span>${item.qty}</span>
+          <button onclick="changeQty(${item.id},1)">+</button>
+          <button class="ci-remove" onclick="removeItem(${item.id})"><i class="fas fa-trash"></i></button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(x => x.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
+  updateCart();
+}
+
+function removeItem(id) {
+  cart = cart.filter(x => x.id !== id);
+  updateCart();
+}
+
+function toggleWish(btn) {
+  btn.classList.toggle('active');
+  const icon = btn.querySelector('i');
+  icon.className = btn.classList.contains('active') ? 'fas fa-heart' : 'far fa-heart';
+}
+
+function openCart() {
+  document.getElementById('cartDrawer').classList.add('on');
+  document.getElementById('overlay').classList.add('on');
+}
+function closeCart() {
+  document.getElementById('cartDrawer').classList.remove('on');
+  document.getElementById('overlay').classList.remove('on');
+}
+
+function openNav() {
+  document.getElementById('navPanel').classList.add('on');
+  document.getElementById('overlay').classList.add('on');
+  document.getElementById('hbgBtn').classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+function closeAll() {
+  document.getElementById('navPanel').classList.remove('on');
+  document.getElementById('cartDrawer').classList.remove('on');
+  document.getElementById('overlay').classList.remove('on');
+  document.getElementById('hbgBtn').classList.remove('on');
+  document.body.style.overflow = '';
+}
+
+function openModal() { document.getElementById('authModal').classList.add('show'); }
+function closeModal() { document.getElementById('authModal').classList.remove('show'); }
+document.getElementById('authModal').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+
+function switchTab(tab) {
+  document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
+  document.getElementById('signupForm').style.display = tab === 'signup' ? 'block' : 'none';
+  document.getElementById('loginTab').classList.toggle('on', tab === 'login');
+  document.getElementById('signupTab').classList.toggle('on', tab === 'signup');
+  document.getElementById('authTitle').textContent = tab === 'login' ? 'Sign In' : 'Create Account';
+}
+
+function fakeLogin() {
+  closeModal();
+  alert('Welcome to Prime Cart! 🎉');
+}
+
+function toggleSearch() {
+  const wrap = document.getElementById('searchWrap');
+  wrap.classList.toggle('hidden');
+  if (!wrap.classList.contains('hidden')) document.getElementById('searchInput').focus();
+}
+
+const heroBgs = [
+  'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80',
+  'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=1600&q=80',
+  'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600&q=80'
+];
+let heroIdx = 0;
+function heroGo(n) {
+  heroIdx = n;
+  document.getElementById('heroBg').style.backgroundImage = `url('${heroBgs[n]}')`;
+  document.querySelectorAll('.hdot').forEach((d,i) => d.classList.toggle('on', i === n));
+}
+setInterval(() => heroGo((heroIdx + 1) % heroBgs.length), 5500);
+
+function startCountdown() {
+  const end = new Date();
+  end.setHours(end.getHours() + 11, end.getMinutes() + 43, end.getSeconds() + 20);
+  setInterval(() => {
+    const now = new Date();
+    const diff = Math.max(0, end - now);
+    const h = Math.floor(diff / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+    document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+  }, 1000);
+}
+
+const popupData = [
+  {city:'Lahore', msg:'just bought Nike Air Max 270', img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=100&q=80'},
+  {city:'Karachi', msg:'just bought Floral Lawn Suit', img:'https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=100&q=80'},
+  {city:'Islamabad', msg:'just bought Analog Watch', img:'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=100&q=80'},
+  {city:'Multan', msg:'just bought Cotton T-Shirt', img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=100&q=80'},
+];
+let popupIdx = 0;
+function showPopup() {
+  const d = popupData[popupIdx % popupData.length];
+  document.getElementById('popupCity').textContent = 'Someone from ' + d.city;
+  document.getElementById('popupMsg').textContent = d.msg;
+  document.getElementById('popupImg').src = d.img;
+  const popup = document.getElementById('popup');
+  popup.classList.add('show');
+  setTimeout(() => popup.classList.remove('show'), 4000);
+  popupIdx++;
+}
+setInterval(showPopup, 8000);
+setTimeout(showPopup, 5000);
+
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+  document.getElementById('btt').classList.toggle('on', window.scrollY > 400);
+});
+
+const revEls = document.querySelectorAll('.reveal,.reveal-l,.reveal-r');
+new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+}, {threshold: 0.1}).observe ? (() => {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+  }, {threshold: 0.1});
+  revEls.forEach(el => obs.observe(el));
+})() : revEls.forEach(el => el.classList.add('on'));
+
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('gone');
+    setTimeout(() => {
+      document.getElementById('hEye').classList.add('in');
+      document.getElementById('hH1').classList.add('in');
+      document.getElementById('hSub').classList.add('in');
+      document.getElementById('hCtas').classList.add('in');
+    }, 200);
+  }, 1600);
+  renderProducts();
+  startCountdown();
+});
+</script>
+</body>
+</html>
